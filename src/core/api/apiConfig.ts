@@ -164,6 +164,8 @@ export const Endpoints = {
     announcements: '/api/students/announcements',
     events: '/api/students/events',
     dashboard: '/api/students/dashboard',
+    fees: '/api/students/fees',
+    feeReceipt: (paymentId: string) => `/api/students/fees/receipts/${paymentId}`,
     resetPassword: '/api/students/reset-password',
     /** Requires `?studentId=` — exams are limited to that child's class. */
     academicCalendar: '/api/students/academic-calendar',

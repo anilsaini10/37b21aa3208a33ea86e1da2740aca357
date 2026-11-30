@@ -1,4 +1,11 @@
 {
   "name": "Arise",
-  "displayName": "Nought One"
+  "displayName": "Nought One",
+  "react-native-google-mobile-ads": {
+    "android_app_id": "ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy",
+    "ios_app_id": "ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy",
+    "delay_app_measurement_init": true,
+    "optimize_initialization": true,
+    "optimize_ad_loading": true
+  }
 }

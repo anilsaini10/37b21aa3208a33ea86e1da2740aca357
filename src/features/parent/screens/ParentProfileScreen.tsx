@@ -43,7 +43,7 @@ const MENU: {labelKey: TranslationKey; icon: string; route: MenuRoute; permissio
   {labelKey: 'results_title', icon: 'exam', route: ScreenNames.Results, permission: P.EXAMS_VIEW},
   {labelKey: 'teacherProfile_timetable', icon: 'timetable', route: ScreenNames.ChildTimetable, permission: P.TIMETABLE_VIEW},
   {labelKey: 'syllabus_childSyllabus', icon: 'homework', route: ScreenNames.ParentSyllabusOverview, permission: P.SYLLABUS_VIEW},
-  // {labelKey: 'parentFees_headerTitle', icon: 'fee', route: ScreenNames.Fees, permission: P.FEES_MODULE},
+  {labelKey: 'parentFees_headerTitle', icon: 'card', route: ScreenNames.Fees, permission: P.FEES_MODULE},
   {labelKey: 'teacherProfile_announcements', icon: 'announcement', route: ScreenNames.Announcements, permission: P.ANNOUNCEMENTS_VIEW},
   {labelKey: 'eventsManage_headerTitle', icon: 'event', route: ScreenNames.Events, permission: P.EVENTS_VIEW},
   {labelKey: 'calendar_title', icon: 'calendar', route: ScreenNames.AcademicCalendar, permission: P.CALENDAR_VIEW},

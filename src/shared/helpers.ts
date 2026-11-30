@@ -7,6 +7,7 @@ import type {
   ExamResultStatus,
   FeeStatus,
   HomeworkStatus,
+  ParentFeeDisplayStatus,
   PlanStatus,
   ScheduleStatus,
   Status,
@@ -21,6 +22,22 @@ export function feeStatusTone(status: FeeStatus): BadgeTone {
     case 'overdue':
       return 'error';
     case 'pending':
+    default:
+      return 'neutral';
+  }
+}
+
+export function parentFeeDisplayStatusTone(status: ParentFeeDisplayStatus): BadgeTone {
+  switch (status) {
+    case 'PAID':
+      return 'success';
+    case 'PARTIAL':
+      return 'warning';
+    case 'OVERDUE':
+      return 'error';
+    case 'WAIVED':
+      return 'info';
+    case 'PENDING':
     default:
       return 'neutral';
   }

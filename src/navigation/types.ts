@@ -227,7 +227,7 @@ export type ParentStackParamList = {
   SubscriptionPlans: undefined;
   PlanDetail: {planId: string};
   MySubscriptions: undefined;
-  FeeReceipt: {invoiceId: string};
+  FeeReceipt: {paymentId: string};
   /** Read-only academic calendar for the selected child. */
   AcademicCalendar: undefined;
   ParentSyllabusOverview: undefined;

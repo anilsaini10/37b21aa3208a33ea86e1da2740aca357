@@ -10,6 +10,7 @@ import {QueryClientProvider} from '@tanstack/react-query';
 import {PaperProvider, MD3DarkTheme, MD3LightTheme} from 'react-native-paper';
 import {ThemeProvider, useTheme} from '../core/theme';
 import {LanguageProvider} from '../core/i18n';
+import {AdProvider} from '../core/ads';
 import {queryClient} from '../core/query/queryClient';
 import {RootNavigator} from '../navigation/RootNavigator';
 import {SplashScreen} from './SplashScreen';
@@ -48,7 +49,9 @@ export default function RootApp(): React.JSX.Element {
           <LanguageProvider>
             <ThemeProvider>
               <PaperBridge>
-                <RootNavigator />
+                <AdProvider>
+                  <RootNavigator />
+                </AdProvider>
               </PaperBridge>
             </ThemeProvider>
             {splashVisible ? <SplashScreen onFinish={() => setSplashVisible(false)} /> : null}
