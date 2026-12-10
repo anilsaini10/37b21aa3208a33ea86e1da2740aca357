@@ -120,6 +120,10 @@ export const ScreenNames = {
   DelayedChapters: 'DelayedChapters',
   ApprovalQueue: 'ApprovalQueue',
 
+  // Teacher — Question Papers
+  TeacherExamPapers: 'TeacherExamPapers',
+  TeacherExamPaperDetail: 'TeacherExamPaperDetail',
+
   // Syllabus — Teacher
   TeacherMySyllabus: 'TeacherMySyllabus',
   TeacherClassesSubjects: 'TeacherClassesSubjects',
@@ -132,6 +136,10 @@ export const ScreenNames = {
   ParentSubjectProgress: 'ParentSubjectProgress',
   ParentChapterDetail: 'ParentChapterDetail',
   ParentOverallProgress: 'ParentOverallProgress',
+
+  // Parent — Question Papers
+  ParentExamPapers: 'ParentExamPapers',
+  ParentExamPaperDetail: 'ParentExamPaperDetail',
 
   // Parent Queries
   ParentQueries: 'ParentQueries',

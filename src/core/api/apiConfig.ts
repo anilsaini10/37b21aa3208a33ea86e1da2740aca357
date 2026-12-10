@@ -143,6 +143,8 @@ export const Endpoints = {
     exams: '/api/teacher/exams',
     exams_scheduleStudents: (scheduleId: string) => `/api/teacher/exams/schedule/${scheduleId}/students`,
     exams_scheduleMarks: (scheduleId: string) => `/api/teacher/exams/schedule/${scheduleId}/marks`,
+    examPapers: '/api/teacher/exam-papers',
+    examPaper_byId: (paperId: string) => `/api/teacher/exam-papers/${paperId}`,
   },
   parent: {
     dashboard: '/api/parent/dashboard',
@@ -169,6 +171,8 @@ export const Endpoints = {
     resetPassword: '/api/students/reset-password',
     /** Requires `?studentId=` — exams are limited to that child's class. */
     academicCalendar: '/api/students/academic-calendar',
+    examPapers: '/api/students/exam-papers',
+    examPaper_byId: (paperId: string) => `/api/students/exam-papers/${paperId}`,
     parentQueries: '/api/students/parent-queries',
     parentQuery_byId: (queryId: string) => `/api/students/parent-queries/${queryId}`,
   },

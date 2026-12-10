@@ -40,13 +40,14 @@ type Nav = NativeStackNavigationProp<TeacherStackParamList>;
 const MENU: {
   icon: string;
   titleKey: TranslationKey;
-  route: 'MyProfile' | 'MySchedule' | 'TeacherExams' | 'Announcements' | 'Events' | 'Chat' | 'Leave' | 'MyLeave' | 'MyAttendance' | 'AcademicCalendar' | 'SubscriptionPlans' | 'ChangePassword' | 'TeacherMySyllabus';
+  route: 'MyProfile' | 'MySchedule' | 'TeacherExams' | 'TeacherExamPapers' | 'Announcements' | 'Events' | 'Chat' | 'Leave' | 'MyLeave' | 'MyAttendance' | 'AcademicCalendar' | 'SubscriptionPlans' | 'ChangePassword' | 'TeacherMySyllabus';
   permission?: PermissionKey;
 }[] = [
   {icon: 'profile', titleKey: 'teacherMyProfile_title', route: ScreenNames.MyProfile},
   {icon: 'homework', titleKey: 'syllabus_mySyllabus', route: ScreenNames.TeacherMySyllabus, permission: P.SYLLABUS_VIEW},
   {icon: 'timetable', titleKey: 'teacherProfile_timetable', route: ScreenNames.MySchedule, permission: P.TIMETABLE_VIEW},
   {icon: 'exam', titleKey: 'teacherExams_title', route: ScreenNames.TeacherExams, permission: P.EXAMS_VIEW},
+  {icon: 'exam', titleKey: 'questionPapers_title', route: ScreenNames.TeacherExamPapers, permission: P.EXAMS_VIEW},
   {icon: 'attendance', titleKey: 'teacherProfile_myAttendance', route: ScreenNames.MyAttendance, permission: P.ATTENDANCE_VIEW},
   {icon: 'announcement', titleKey: 'teacherProfile_announcements', route: ScreenNames.Announcements, permission: P.ANNOUNCEMENTS_VIEW},
   {icon: 'event', titleKey: 'eventsManage_headerTitle', route: ScreenNames.Events, permission: P.EVENTS_VIEW},

@@ -250,6 +250,97 @@ export interface PaperMarksResponse {
   items: PaperStudentRow[];
 }
 
+// ---- Teacher's exam papers / question papers (real backend, /api/teacher/exam-papers) ---
+
+export type TeacherExamPaperType = 'HALF_YEARLY' | 'QUARTERLY' | 'ANNUAL' | 'UNIT_TEST' | 'PRACTICE' | string;
+
+export interface ExamPaperLinkedExam {
+  id: ID;
+  title: string;
+}
+
+export interface TeacherQuestionPaperListItem {
+  id: ID;
+  title: string;
+  examType: TeacherExamPaperType;
+  academicSessionId: ID;
+  sessionName: string;
+  classId: ID;
+  className: string;
+  sectionId: ID | null;
+  sectionName: string | null;
+  subjectId: ID;
+  subjectName: string;
+  examDate: string | null;
+  duration: number;
+  totalMarks: number;
+  passingMarks: number;
+  showAnswers: boolean;
+  exam: ExamPaperLinkedExam | null;
+  questionCount: number;
+  createdBy: {id: ID; name: string};
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface QuestionPaperOption {
+  label: string;
+  text: string;
+}
+
+export type QuestionType = 'MCQ' | 'SHORT_ANSWER' | 'LONG_ANSWER' | 'TRUE_FALSE' | 'FILL_IN_THE_BLANK' | string;
+
+export interface QuestionPaperQuestion {
+  id: ID;
+  questionType: QuestionType;
+  questionText: string;
+  options: QuestionPaperOption[] | null;
+  correctAnswer: string | null;
+  marks: number;
+  negativeMarks: number;
+  imageUrl: string | null;
+  sequenceNo: number;
+}
+
+export interface TeacherQuestionPaperDetail extends Omit<TeacherQuestionPaperListItem, 'questionCount'> {
+  instructions: string | null;
+  questions: QuestionPaperQuestion[];
+  questionCount: number;
+  questionMarksSum: number;
+}
+
+// ---- Parent's exam papers / question papers (real backend, /api/students/exam-papers) ---
+
+export interface ParentQuestionPaperListItem {
+  id: ID;
+  title: string;
+  examType: TeacherExamPaperType;
+  academicSessionId: ID;
+  sessionName: string;
+  classId: ID;
+  className: string;
+  sectionId: ID | null;
+  sectionName: string | null;
+  subjectId: ID;
+  subjectName: string;
+  examDate: string | null;
+  duration: number;
+  totalMarks: number;
+  passingMarks: number;
+  showAnswers: boolean;
+  exam: ExamPaperLinkedExam | null;
+  questionCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ParentQuestionPaperDetail extends Omit<ParentQuestionPaperListItem, 'questionCount'> {
+  instructions: string | null;
+  questions: QuestionPaperQuestion[];
+  questionCount: number;
+  questionMarksSum: number;
+}
+
 // ---- Teacher's exam papers (real backend, /api/teacher/exams) ---------------
 
 /** A paper shown to a teacher — they teach its subject in ≥1 section (`canEnterMarks`) and/or invigilate it. */

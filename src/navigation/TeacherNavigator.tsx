@@ -42,6 +42,8 @@ import {MySubscriptionsScreen} from '../features/subscription/screens/MySubscrip
 import {SchoolCalendarScreen} from '../features/calendar/screens/SchoolCalendarScreen';
 import {TeacherExamsScreen} from '../features/exams/screens/TeacherExamsScreen';
 import {TeacherPaperMarksScreen} from '../features/exams/screens/TeacherPaperMarksScreen';
+import {TeacherExamPapersScreen} from '../features/exams/screens/TeacherExamPapersScreen';
+import {TeacherExamPaperDetailScreen} from '../features/exams/screens/TeacherExamPaperDetailScreen';
 import {TeacherMySyllabusScreen} from '../features/syllabus/screens/TeacherMySyllabusScreen';
 import {TeacherClassesSubjectsScreen} from '../features/syllabus/screens/TeacherClassesSubjectsScreen';
 import {TeacherOverallProgressScreen} from '../features/syllabus/screens/TeacherOverallProgressScreen';
@@ -128,6 +130,12 @@ export function TeacherNavigator(): React.JSX.Element {
       </Stack.Screen>
       <Stack.Screen name={ScreenNames.TeacherPaperMarks}>
         {() => <PermissionGuard permission={P.EXAMS_VIEW}><TeacherPaperMarksScreen /></PermissionGuard>}
+      </Stack.Screen>
+      <Stack.Screen name={ScreenNames.TeacherExamPapers}>
+        {() => <PermissionGuard permission={P.EXAMS_VIEW}><TeacherExamPapersScreen /></PermissionGuard>}
+      </Stack.Screen>
+      <Stack.Screen name={ScreenNames.TeacherExamPaperDetail}>
+        {() => <PermissionGuard permission={P.EXAMS_VIEW}><TeacherExamPaperDetailScreen /></PermissionGuard>}
       </Stack.Screen>
       <Stack.Screen name={ScreenNames.TeacherMySyllabus}>
         {() => <PermissionGuard permission={P.SYLLABUS_VIEW}><TeacherMySyllabusScreen /></PermissionGuard>}

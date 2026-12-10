@@ -40,6 +40,8 @@ import {ParentSubjectProgressScreen} from '../features/syllabus/screens/ParentSu
 import {ParentChapterDetailScreen} from '../features/syllabus/screens/ParentChapterDetailScreen';
 import {ParentOverallProgressScreen} from '../features/syllabus/screens/ParentOverallProgressScreen';
 import {AdmitCardScreen} from '../features/exams/screens/AdmitCardScreen';
+import {ParentExamPapersScreen} from '../features/exams/screens/ParentExamPapersScreen';
+import {ParentExamPaperDetailScreen} from '../features/exams/screens/ParentExamPaperDetailScreen';
 import {ParentQueriesScreen} from '../features/parent/screens/ParentQueriesScreen';
 import {QueryDetailScreen} from '../features/parent/screens/QueryDetailScreen';
 import {SubmitQueryScreen} from '../features/parent/screens/SubmitQueryScreen';
@@ -132,6 +134,12 @@ export function ParentNavigator(): React.JSX.Element {
       </Stack.Screen>
       <Stack.Screen name={ScreenNames.ParentOverallProgress}>
         {() => <PermissionGuard permission={P.SYLLABUS_VIEW}><ParentOverallProgressScreen /></PermissionGuard>}
+      </Stack.Screen>
+      <Stack.Screen name={ScreenNames.ParentExamPapers}>
+        {() => <PermissionGuard permission={P.EXAMS_VIEW}><ParentExamPapersScreen /></PermissionGuard>}
+      </Stack.Screen>
+      <Stack.Screen name={ScreenNames.ParentExamPaperDetail}>
+        {() => <PermissionGuard permission={P.EXAMS_VIEW}><ParentExamPaperDetailScreen /></PermissionGuard>}
       </Stack.Screen>
       <Stack.Screen name={ScreenNames.ParentQueries} component={ParentQueriesScreen} />
       <Stack.Screen name={ScreenNames.ParentQueryDetail} component={QueryDetailScreen} />

@@ -191,6 +191,10 @@ export type TeacherStackParamList = {
   TeacherExams: undefined;
   /** Marks entry for one paper — `paper` (from the list) carries `canEnterMarks` / `mySections`. */
   TeacherPaperMarks: {scheduleId: string; paper?: TeacherExamPaper};
+  /** Question papers visible to the teacher (read-only). */
+  TeacherExamPapers: undefined;
+  /** Detail view of one question paper with questions. */
+  TeacherExamPaperDetail: {paperId: string; title?: string};
   /** Read-only academic calendar (shared with Parent). */
   AcademicCalendar: undefined;
   TeacherMySyllabus: undefined;
@@ -234,6 +238,8 @@ export type ParentStackParamList = {
   ParentSubjectProgress: {subjectId: string; studentId: string};
   ParentChapterDetail: {planChapterId: string; studentId: string};
   ParentOverallProgress: undefined;
+  ParentExamPapers: undefined;
+  ParentExamPaperDetail: {paperId: string; title?: string};
   ParentQueries: undefined;
   ParentQueryDetail: {queryId: string};
   SubmitQuery: undefined;
