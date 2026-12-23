@@ -1,4 +1,4 @@
-package com.arise.cacheManager
+package com.noughtone.cacheManager
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule

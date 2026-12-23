@@ -1,4 +1,4 @@
-package com.arise.networkMonitor
+package com.noughtone.networkMonitor
 
 import android.content.Context
 import android.net.ConnectivityManager

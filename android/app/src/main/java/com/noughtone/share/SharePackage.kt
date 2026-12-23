@@ -1,4 +1,4 @@
-package com.arise.share
+package com.noughtone.share
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule

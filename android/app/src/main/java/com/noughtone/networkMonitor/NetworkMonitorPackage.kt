@@ -1,4 +1,4 @@
-package com.arise.networkMonitor
+package com.noughtone.networkMonitor
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule

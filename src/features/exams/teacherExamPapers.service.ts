@@ -21,7 +21,7 @@ const teacherExamPapersApi = {
         Endpoints.teacher.examPapers,
         {params},
       );
-      console.log('list => ', JSON.stringify(data))
+      // console.log('list => ', JSON.stringify(data))
       return data?.data || [];
     } catch (e) {
       throw rethrowApiError(e, 'Failed to load question papers.');

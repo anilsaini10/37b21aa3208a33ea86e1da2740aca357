@@ -1,4 +1,4 @@
-package com.arise.crashHandler
+package com.noughtone.crashHandler
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule

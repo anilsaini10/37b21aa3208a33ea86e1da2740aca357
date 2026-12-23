@@ -1,4 +1,4 @@
-package com.arise
+package com.noughtone
 
 import android.app.Application
 import com.facebook.react.PackageList
@@ -7,12 +7,12 @@ import com.facebook.react.ReactHost
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 
-import com.arise.imagePicker.ImagePickerPackage
-import com.arise.crashHandler.CrashHandlerPackage
-import com.arise.cacheManager.CacheManagerPackage
-import com.arise.networkMonitor.NetworkMonitorPackage
-import com.arise.geolocation.GeolocationPackage
-import com.arise.share.SharePackage
+import com.noughtone.imagePicker.ImagePickerPackage
+import com.noughtone.crashHandler.CrashHandlerPackage
+import com.noughtone.cacheManager.CacheManagerPackage
+import com.noughtone.networkMonitor.NetworkMonitorPackage
+import com.noughtone.geolocation.GeolocationPackage
+import com.noughtone.share.SharePackage
 
 class MainApplication : Application(), ReactApplication {
 

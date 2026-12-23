@@ -2,6 +2,8 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import {useNavigation} from '@react-navigation/native';
+import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useTheme} from '../core/theme';
 import {Icon} from '../shared/components';
@@ -10,6 +12,7 @@ import {ScreenNames} from './ScreenNames';
 import {floatingTabBarStyle} from './floatingTabBar';
 import {TabHeader} from './TabHeader';
 import {DashboardIcon, AttendanceIcon, HomeworkIcon, ProfileIcon} from '../assets/svg/svgIcons';
+import {useUnreadNotificationsCount} from '../features/communication/notifications.service';
 
 import {ParentDashboardScreen} from '../features/dashboard/screens/ParentDashboardScreen';
 import {ParentAttendanceScreen} from '../features/attendance/screens/ParentAttendanceScreen';
@@ -66,12 +69,22 @@ const TAB_SVG: Record<keyof ParentTabParamList, (size: number) => React.ReactNod
 function ParentTabs(): React.JSX.Element {
   const {theme} = useTheme();
   const insets = useSafeAreaInsets();
+  const navigation = useNavigation<NativeStackNavigationProp<ParentStackParamList>>();
+  const {data: unreadCount} = useUnreadNotificationsCount();
   return (
     <Tab.Navigator
       screenOptions={({route}) => ({
-        header: () => (
-          <TabHeader title={route.name} icon={TAB_SVG[route.name](24)} />
-        ),
+        header: () => {
+          const actions: import('../shared/components/CustomHeader').HeaderAction[] = [];
+          if (route.name === ScreenNames.Dashboard) {
+            actions.push({
+              icon: 'notification',
+              onPress: () => navigation.navigate(ScreenNames.Notifications),
+              badgeCount: unreadCount ?? 0,
+            });
+          }
+          return <TabHeader title={route.name} icon={TAB_SVG[route.name](24)} actions={actions} />;
+        },
         tabBarActiveTintColor: theme.colors.tabActive,
         tabBarInactiveTintColor: theme.colors.tabInactive,
         tabBarStyle: floatingTabBarStyle(theme, insets),

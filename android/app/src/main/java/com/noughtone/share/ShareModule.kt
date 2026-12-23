@@ -1,4 +1,4 @@
-package com.arise.share
+package com.noughtone.share
 
 import android.content.Intent
 import android.net.Uri

@@ -1,4 +1,4 @@
-package com.arise.imagePicker
+package com.noughtone.imagePicker
 
 import android.app.Activity
 import android.content.Intent

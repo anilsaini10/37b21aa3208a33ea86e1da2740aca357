@@ -1,4 +1,4 @@
-package com.arise.crashHandler
+package com.noughtone.crashHandler
 
 import android.app.ActivityManager
 import android.content.Context

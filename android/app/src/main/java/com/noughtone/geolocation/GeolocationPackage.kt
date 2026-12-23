@@ -1,4 +1,4 @@
-package com.arise.geolocation
+package com.noughtone.geolocation
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule

@@ -1,4 +1,4 @@
-package com.arise
+package com.noughtone
 
 import android.os.Bundle
 import com.facebook.react.ReactActivity
@@ -7,6 +7,7 @@ import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnable
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 import com.swmansion.rnscreens.fragment.restoration.RNScreensFragmentFactory
 import com.zoontek.rnbootsplash.RNBootSplash
+import com.arise.R
 
 class MainActivity : ReactActivity() {
 

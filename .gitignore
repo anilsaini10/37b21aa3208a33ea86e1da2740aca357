@@ -77,3 +77,4 @@ src/core/firebase-test/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+*.keystore

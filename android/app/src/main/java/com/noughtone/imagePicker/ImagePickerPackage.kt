@@ -1,4 +1,4 @@
-package com.arise.imagePicker
+package com.noughtone.imagePicker
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule

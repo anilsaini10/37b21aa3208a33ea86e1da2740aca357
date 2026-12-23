@@ -1,4 +1,4 @@
-package com.arise.geolocation
+package com.noughtone.geolocation
 
 import android.annotation.SuppressLint
 import android.location.Location
