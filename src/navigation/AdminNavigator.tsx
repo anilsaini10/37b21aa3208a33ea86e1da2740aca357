@@ -79,6 +79,10 @@ import {DelayedChaptersScreen} from '../features/syllabus/screens/DelayedChapter
 import {ApprovalQueueScreen} from '../features/syllabus/screens/ApprovalQueueScreen';
 import {AdminParentQueriesScreen} from '../features/admin/screens/AdminParentQueriesScreen';
 import {AdminQueryDetailScreen} from '../features/admin/screens/AdminQueryDetailScreen';
+import {AdminExamPapersScreen} from '../features/exams/screens/AdminExamPapersScreen';
+import {AdminExamPaperDetailScreen} from '../features/exams/screens/AdminExamPaperDetailScreen';
+import {AdminExamPaperFormScreen} from '../features/exams/screens/AdminExamPaperFormScreen';
+import {AdminQuestionFormScreen} from '../features/exams/screens/AdminQuestionFormScreen';
 
 const Tab = createBottomTabNavigator<AdminTabParamList>();
 const Stack = createNativeStackNavigator<AdminStackParamList>();
@@ -184,6 +188,10 @@ export function AdminNavigator(): React.JSX.Element {
       <Stack.Screen name={ScreenNames.TeacherProgressReport}>{() => <PermissionGuard permission={P.SYLLABUS_TEACHER_PROGRESS_VIEW}><TeacherProgressScreen /></PermissionGuard>}</Stack.Screen>
       <Stack.Screen name={ScreenNames.DelayedChapters}>{() => <PermissionGuard permission={P.SYLLABUS_DELAYED_VIEW}><DelayedChaptersScreen /></PermissionGuard>}</Stack.Screen>
       <Stack.Screen name={ScreenNames.ApprovalQueue}>{() => <PermissionGuard permission={P.SYLLABUS_MANAGE}><ApprovalQueueScreen /></PermissionGuard>}</Stack.Screen>
+      <Stack.Screen name={ScreenNames.AdminExamPapers}>{() => <PermissionGuard permission={P.EXAM_PAPERS_MANAGE}><AdminExamPapersScreen /></PermissionGuard>}</Stack.Screen>
+      <Stack.Screen name={ScreenNames.AdminExamPaperDetail}>{() => <PermissionGuard permission={P.EXAM_PAPERS_MANAGE}><AdminExamPaperDetailScreen /></PermissionGuard>}</Stack.Screen>
+      <Stack.Screen name={ScreenNames.AdminExamPaperForm}>{() => <PermissionGuard permission={P.EXAM_PAPERS_MANAGE}><AdminExamPaperFormScreen /></PermissionGuard>}</Stack.Screen>
+      <Stack.Screen name={ScreenNames.AdminQuestionForm}>{() => <PermissionGuard permission={P.EXAM_PAPERS_MANAGE}><AdminQuestionFormScreen /></PermissionGuard>}</Stack.Screen>
       <Stack.Screen name={ScreenNames.AdminParentQueries} component={AdminParentQueriesScreen} />
       <Stack.Screen name={ScreenNames.AdminQueryDetail} component={AdminQueryDetailScreen} />
     </Stack.Navigator>

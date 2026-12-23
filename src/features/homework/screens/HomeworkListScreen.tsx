@@ -160,7 +160,7 @@ export function HomeworkListScreen(): React.JSX.Element {
   };
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={['bottom', 'left', 'right']}>
       <View style={styles.searchBarWrap}>
         <SearchBar value={search} onChangeText={setSearch} placeholder={t('homeworkList_searchPlaceholder')} />
       </View>

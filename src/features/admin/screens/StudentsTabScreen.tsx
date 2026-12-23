@@ -31,7 +31,7 @@ export function StudentsTabScreen(): React.JSX.Element {
     return <StudentsWiseClassListScreen topSlot={switcher} />;
   }
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={['bottom', 'left', 'right']}>
       {switcher}
       <AttendanceReportScreen embedded fixedTab="students" />
     </Screen>

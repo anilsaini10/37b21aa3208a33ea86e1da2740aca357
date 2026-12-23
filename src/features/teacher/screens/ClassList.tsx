@@ -72,7 +72,7 @@ export function ClassListScreen(): React.JSX.Element {
 
   if (isError || !classes) {
     return (
-      <Screen padded={false}>
+      <Screen padded={false} edges={['bottom', 'left', 'right']}>
         <CustomHeader title={t('classList_headerTitle')} />
         <EmptyState
           icon="warning"
@@ -88,7 +88,7 @@ export function ClassListScreen(): React.JSX.Element {
   const filteredClasses = classes.filter(cls => cls.className.toLowerCase().includes(search.trim().toLowerCase()));
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={['bottom', 'left', 'right']}>
       <View style={styles.searchSection}>
         <SearchBar value={search} onChangeText={setSearch} placeholder={t('classList_searchPlaceholder')} />
       </View>

@@ -36,7 +36,7 @@ export function TeachersTabScreen(): React.JSX.Element {
     return <TeachersListScreen topSlot={switcher} />;
   }
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={['bottom', 'left', 'right']}>
       {switcher}
       <StaffAttendanceRegisterScreen embedded />
     </Screen>

@@ -18,6 +18,7 @@ interface ScreenProps {
   padded?: boolean;
   style?: StyleProp<ViewStyle>;
   contentContainerStyle?: ScrollViewProps['contentContainerStyle'];
+  edges?: ('top' | 'bottom' | 'left' | 'right')[];
 }
 
 /** Full-screen themed container with safe-area + status-bar handling. */
@@ -27,6 +28,7 @@ export function Screen({
   padded = true,
   style,
   contentContainerStyle,
+  edges,
 }: ScreenProps): React.JSX.Element {
   const {theme} = useTheme();
   const styles = useThemedStyles(t => ({
@@ -43,7 +45,7 @@ export function Screen({
   }));
 
   return (
-    <SafeAreaView style={styles.bg}>
+    <SafeAreaView style={styles.bg} edges={edges}>
       <StatusBar
         barStyle={theme.dark ? 'light-content' : 'dark-content'}
         backgroundColor={theme.colors.headerBackground}

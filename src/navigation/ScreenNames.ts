@@ -120,9 +120,15 @@ export const ScreenNames = {
   DelayedChapters: 'DelayedChapters',
   ApprovalQueue: 'ApprovalQueue',
 
-  // Teacher — Question Papers
+  // Teacher — Question Papers (read-only)
   TeacherExamPapers: 'TeacherExamPapers',
   TeacherExamPaperDetail: 'TeacherExamPaperDetail',
+
+  // Teacher — My Exam Papers (manage own)
+  TeacherMyExamPapers: 'TeacherMyExamPapers',
+  TeacherMyExamPaperDetail: 'TeacherMyExamPaperDetail',
+  TeacherMyExamPaperForm: 'TeacherMyExamPaperForm',
+  TeacherQuestionForm: 'TeacherQuestionForm',
 
   // Syllabus — Teacher
   TeacherMySyllabus: 'TeacherMySyllabus',
@@ -145,6 +151,12 @@ export const ScreenNames = {
   ParentQueries: 'ParentQueries',
   ParentQueryDetail: 'ParentQueryDetail',
   SubmitQuery: 'SubmitQuery',
+
+  // Admin — Exam Papers (manage)
+  AdminExamPapers: 'AdminExamPapers',
+  AdminExamPaperDetail: 'AdminExamPaperDetail',
+  AdminExamPaperForm: 'AdminExamPaperForm',
+  AdminQuestionForm: 'AdminQuestionForm',
 
   // Admin Parent Queries
   AdminParentQueries: 'AdminParentQueries',

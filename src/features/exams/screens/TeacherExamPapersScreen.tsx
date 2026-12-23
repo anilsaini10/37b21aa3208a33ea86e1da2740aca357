@@ -200,7 +200,7 @@ export function TeacherExamPapersScreen(): React.JSX.Element {
           />
         ) : isLoading || !data ? (
           <Loader message={t('questionPapers_loading')} />
-        ) : data.items.length === 0 ? (
+        ) : data?.items?.length === 0 ? (
           <EmptyState
             icon="exam"
             title={t('questionPapers_noItems')}
@@ -208,8 +208,8 @@ export function TeacherExamPapersScreen(): React.JSX.Element {
           />
         ) : (
           <>
-            {data.items.map(renderCard)}
-            <Pagination page={data.page} totalPages={data.totalPages} onChange={setPage} />
+            {data?.items?.map(renderCard)}
+            <Pagination page={data?.page} totalPages={data?.totalPages} onChange={setPage} />
           </>
         )}
         <Spacer size={24} />

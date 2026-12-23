@@ -13,8 +13,8 @@ export function TabHeader({title, icon}: TabHeaderProps): React.JSX.Element {
   const insets = useSafeAreaInsets();
   const styles = useThemedStyles(t => ({
     container: {
-      paddingTop: insets.top + t.spacing.sm,
-      paddingBottom: t.spacing.sm,
+      paddingTop: insets.top + t.spacing.xs,
+      paddingBottom: t.spacing.xs,
       paddingHorizontal: t.spacing.lg,
       backgroundColor: t.colors.background,
     },

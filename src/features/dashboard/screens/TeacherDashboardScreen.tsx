@@ -141,7 +141,7 @@ export function TeacherDashboardScreen(): React.JSX.Element {
   ];
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={['bottom', 'left', 'right']}>
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}

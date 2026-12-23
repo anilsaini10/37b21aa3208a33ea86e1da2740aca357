@@ -117,7 +117,7 @@ export function AdminDashboardScreen(): React.JSX.Element {
   ];
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={['bottom', 'left', 'right']}>
       <ScrollView
         contentContainerStyle={{padding: theme.spacing.lg}}
         showsVerticalScrollIndicator={false}

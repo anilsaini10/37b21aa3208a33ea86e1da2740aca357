@@ -21,10 +21,10 @@ const teacherExamPapersApi = {
         Endpoints.teacher.examPapers,
         {params},
       );
-      return data.data;
+      console.log('list => ', JSON.stringify(data))
+      return data?.data || [];
     } catch (e) {
-      console.error('teacherExamPapersApi.list failed', e);
-      rethrowApiError(e, 'Failed to load question papers.');
+      throw rethrowApiError(e, 'Failed to load question papers.');
     }
   },
 
@@ -35,8 +35,7 @@ const teacherExamPapersApi = {
       );
       return data.data;
     } catch (e) {
-      console.error('teacherExamPapersApi.detail failed', e);
-      rethrowApiError(e, 'Failed to load question paper.');
+      throw rethrowApiError(e, 'Failed to load question paper.');
     }
   },
 };
@@ -44,7 +43,7 @@ const teacherExamPapersApi = {
 export const useTeacherExamPapers = (params?: ExamPapersParams) =>
   useQuery({
     queryKey: ['teacherExamPapers', params],
-    queryFn: () => teacherExamPapersApi.list(params),
+    queryFn: () => teacherExamPapersApi?.list(params),
   });
 
 export const useTeacherExamPaperDetail = (paperId: string) =>

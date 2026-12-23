@@ -341,6 +341,129 @@ export interface ParentQuestionPaperDetail extends Omit<ParentQuestionPaperListI
   questionMarksSum: number;
 }
 
+// ---- Teacher's OWN exam papers (manage, /api/teacher/my-exam-papers) --------
+
+export type ExamPaperStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+
+export type ExamPaperExamType =
+  | 'UNIT_TEST' | 'HALF_YEARLY' | 'ANNUAL' | 'PRACTICE'
+  | 'MONTHLY_TEST' | 'QUARTERLY' | 'PRE_BOARD' | 'OTHER';
+
+export interface MyExamPaperListItem {
+  id: ID;
+  title: string;
+  examType: ExamPaperExamType;
+  academicSessionId: ID;
+  sessionName: string;
+  classId: ID;
+  className: string;
+  sectionId: ID | null;
+  sectionName: string | null;
+  subjectId: ID;
+  subjectName: string;
+  examDate: string | null;
+  duration: number | null;
+  totalMarks: number;
+  passingMarks: number;
+  instructions: string | null;
+  status: ExamPaperStatus;
+  examId: ID | null;
+  exam: ExamPaperLinkedExam | null;
+  visibleToTeachers: boolean;
+  visibleToParents: boolean;
+  showAnswersToTeachers: boolean;
+  showAnswersToParents: boolean;
+  questionCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MyExamPaperDetail extends MyExamPaperListItem {
+  questions: QuestionPaperQuestion[];
+  questionMarksSum: number;
+}
+
+export interface CreateExamPaperInput {
+  title: string;
+  examType: ExamPaperExamType;
+  academicSessionId: string;
+  classId: string;
+  sectionId?: string;
+  subjectId: string;
+  examDate?: string;
+  duration?: number;
+  totalMarks: number;
+  passingMarks: number;
+  instructions?: string;
+  status?: ExamPaperStatus;
+  examId?: string | null;
+  visibleToTeachers?: boolean;
+  visibleToParents?: boolean;
+  showAnswersToTeachers?: boolean;
+  showAnswersToParents?: boolean;
+}
+
+export type UpdateExamPaperInput = Partial<CreateExamPaperInput>;
+
+export interface CreateQuestionInput {
+  questionType: QuestionType;
+  questionText: string;
+  options?: QuestionPaperOption[];
+  correctAnswer?: string;
+  marks: number;
+  negativeMarks?: number;
+  imageUrl?: string;
+}
+
+export type UpdateQuestionInput = Partial<CreateQuestionInput>;
+
+export interface DuplicatePaperInput {
+  title?: string;
+  academicSessionId?: string;
+}
+
+export interface ReorderItem {
+  questionId: string;
+  sequenceNo: number;
+}
+
+// ---- Admin exam papers (manage, /api/admin/exam-papers) --------------------
+
+export interface AdminExamPaperListItem {
+  id: ID;
+  title: string;
+  examType: ExamPaperExamType;
+  academicSessionId: ID;
+  sessionName: string;
+  classId: ID;
+  className: string;
+  sectionId: ID | null;
+  sectionName: string | null;
+  subjectId: ID;
+  subjectName: string;
+  examDate: string | null;
+  duration: number | null;
+  totalMarks: number;
+  passingMarks: number;
+  instructions: string | null;
+  status: ExamPaperStatus;
+  examId: ID | null;
+  exam: ExamPaperLinkedExam | null;
+  visibleToTeachers: boolean;
+  visibleToParents: boolean;
+  showAnswersToTeachers: boolean;
+  showAnswersToParents: boolean;
+  questionCount: number;
+  questionMarksSum: number;
+  createdBy: {id: ID; name: string};
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminExamPaperDetail extends AdminExamPaperListItem {
+  questions: QuestionPaperQuestion[];
+}
+
 // ---- Teacher's exam papers (real backend, /api/teacher/exams) ---------------
 
 /** A paper shown to a teacher — they teach its subject in ≥1 section (`canEnterMarks`) and/or invigilate it. */

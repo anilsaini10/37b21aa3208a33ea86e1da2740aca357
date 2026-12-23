@@ -44,6 +44,10 @@ import {TeacherExamsScreen} from '../features/exams/screens/TeacherExamsScreen';
 import {TeacherPaperMarksScreen} from '../features/exams/screens/TeacherPaperMarksScreen';
 import {TeacherExamPapersScreen} from '../features/exams/screens/TeacherExamPapersScreen';
 import {TeacherExamPaperDetailScreen} from '../features/exams/screens/TeacherExamPaperDetailScreen';
+import {TeacherMyExamPapersScreen} from '../features/exams/screens/TeacherMyExamPapersScreen';
+import {TeacherMyExamPaperDetailScreen} from '../features/exams/screens/TeacherMyExamPaperDetailScreen';
+import {TeacherMyExamPaperFormScreen} from '../features/exams/screens/TeacherMyExamPaperFormScreen';
+import {TeacherQuestionFormScreen} from '../features/exams/screens/TeacherQuestionFormScreen';
 import {TeacherMySyllabusScreen} from '../features/syllabus/screens/TeacherMySyllabusScreen';
 import {TeacherClassesSubjectsScreen} from '../features/syllabus/screens/TeacherClassesSubjectsScreen';
 import {TeacherOverallProgressScreen} from '../features/syllabus/screens/TeacherOverallProgressScreen';
@@ -136,6 +140,18 @@ export function TeacherNavigator(): React.JSX.Element {
       </Stack.Screen>
       <Stack.Screen name={ScreenNames.TeacherExamPaperDetail}>
         {() => <PermissionGuard permission={P.EXAMS_VIEW}><TeacherExamPaperDetailScreen /></PermissionGuard>}
+      </Stack.Screen>
+      <Stack.Screen name={ScreenNames.TeacherMyExamPapers}>
+        {() => <PermissionGuard permission={P.EXAMS_VIEW}><TeacherMyExamPapersScreen /></PermissionGuard>}
+      </Stack.Screen>
+      <Stack.Screen name={ScreenNames.TeacherMyExamPaperDetail}>
+        {() => <PermissionGuard permission={P.EXAMS_VIEW}><TeacherMyExamPaperDetailScreen /></PermissionGuard>}
+      </Stack.Screen>
+      <Stack.Screen name={ScreenNames.TeacherMyExamPaperForm}>
+        {() => <PermissionGuard permission={P.EXAMS_VIEW}><TeacherMyExamPaperFormScreen /></PermissionGuard>}
+      </Stack.Screen>
+      <Stack.Screen name={ScreenNames.TeacherQuestionForm}>
+        {() => <PermissionGuard permission={P.EXAMS_VIEW}><TeacherQuestionFormScreen /></PermissionGuard>}
       </Stack.Screen>
       <Stack.Screen name={ScreenNames.TeacherMySyllabus}>
         {() => <PermissionGuard permission={P.SYLLABUS_VIEW}><TeacherMySyllabusScreen /></PermissionGuard>}

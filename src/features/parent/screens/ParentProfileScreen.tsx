@@ -77,7 +77,7 @@ export function ParentProfileScreen(): React.JSX.Element {
   }));
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={['bottom', 'left', 'right']}>
       <ScrollView showsVerticalScrollIndicator={false}>
 
         <View style={styles.content}>

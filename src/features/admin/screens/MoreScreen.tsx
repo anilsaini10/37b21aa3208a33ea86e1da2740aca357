@@ -37,6 +37,7 @@ type NoParamRoute =
   | 'Staff'
   | 'Attendance'
   | 'Exams'
+  | 'AdminExamPapers'
   | 'AcademicCalendar'
   | 'Announcements'
   | 'Leave'
@@ -69,6 +70,7 @@ const MODULES: ModuleItem[] = [
   {labelKey: 'moreScreen_staff', icon: 'staff', route: ScreenNames.Staff, permission: P.STAFF_MANAGE},
   {labelKey: 'moreScreen_attendance', icon: 'attendance', route: ScreenNames.Attendance, permission: P.ATTENDANCE_VIEW},
   {labelKey: 'moreScreen_exams', icon: 'exam', route: ScreenNames.Exams, permission: P.EXAMS_MANAGE},
+  {labelKey: 'adminPapers_title', icon: 'exam', route: ScreenNames.AdminExamPapers, permission: P.EXAM_PAPERS_MANAGE},
   {labelKey: 'calendar_title', icon: 'calendar', route: ScreenNames.AcademicCalendar, permission: P.CALENDAR_MANAGE},
   {labelKey: 'moreScreen_announcements', icon: 'announcement', route: ScreenNames.Announcements, permission: P.ANNOUNCEMENTS_MANAGE},
   {labelKey: 'moreScreen_leave', icon: 'calendar', route: ScreenNames.Leave, permission: P.LEAVE_APPROVE},
@@ -157,7 +159,7 @@ export function MoreScreen(): React.JSX.Element {
   }));
 
   return (
-    <Screen padded={false} style={styles.screen}>
+    <Screen padded={false} style={styles.screen} edges={['bottom', 'left', 'right']}>
       <View style={styles.searchSection}>
         <Row gap={theme.spacing.sm} align="center">
           <View style={{flex: 1}}>

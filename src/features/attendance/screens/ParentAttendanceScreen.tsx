@@ -67,7 +67,7 @@ export function ParentAttendanceScreen(): React.JSX.Element {
   if (isLoading || !profile) {
     if (isError) {
       return (
-        <Screen padded={false}>
+        <Screen padded={false} edges={['bottom', 'left', 'right']}>
           <CustomHeader title={t('parentAttendance_title')} />
           <EmptyState
             icon="warning"
@@ -86,7 +86,7 @@ export function ParentAttendanceScreen(): React.JSX.Element {
 
   if (children.length === 0) {
     return (
-      <Screen padded={false}>
+      <Screen padded={false} edges={['bottom', 'left', 'right']}>
         <CustomHeader title={t('parentAttendance_title')} />
         <EmptyState
           icon="attendance"
@@ -162,7 +162,7 @@ function ChildAttendance({child, allChildren, activeChildId, onSelectChild}: {ch
   ];
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={['bottom', 'left', 'right']}>
       <ChildSwitcher children={allChildren} activeChildId={activeChildId} onSelect={onSelectChild} />
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <DateRangeFilter

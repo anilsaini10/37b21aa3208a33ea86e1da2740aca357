@@ -12,6 +12,7 @@ export const API_CONFIG = {
 
 /** Centralised endpoint paths (kept out of feature code). Backend mounts everything under `/api`. */
 export const Endpoints = {
+  academicSessions: '/api/academic-sessions',
   auth: {
     signup: '/api/auth/signup',
     login: '/api/auth/login',
@@ -108,6 +109,20 @@ export const Endpoints = {
     accountRecovery_reject: (id: string) => `/api/admin/account-recovery/requests/${id}/reject`,
     parentQueries: '/api/admin/parent-queries',
     parentQuery_byId: (queryId: string) => `/api/admin/parent-queries/${queryId}`,
+    examPapers: '/api/admin/exam-papers',
+    examPaper_byId: (paperId: string) => `/api/admin/exam-papers/${paperId}`,
+    examPaper_publish: (paperId: string) => `/api/admin/exam-papers/${paperId}/publish`,
+    examPaper_unpublish: (paperId: string) => `/api/admin/exam-papers/${paperId}/unpublish`,
+    examPaper_archive: (paperId: string) => `/api/admin/exam-papers/${paperId}/archive`,
+    examPaper_duplicate: (paperId: string) => `/api/admin/exam-papers/${paperId}/duplicate`,
+    examPaper_pdf: (paperId: string) => `/api/admin/exam-papers/${paperId}/pdf`,
+    examPaper_questions: (paperId: string) => `/api/admin/exam-papers/${paperId}/questions`,
+    examPaper_questionsBulk: (paperId: string) => `/api/admin/exam-papers/${paperId}/questions/bulk`,
+    examPaper_question_byId: (paperId: string, questionId: string) =>
+      `/api/admin/exam-papers/${paperId}/questions/${questionId}`,
+    examPaper_questionsReorder: (paperId: string) => `/api/admin/exam-papers/${paperId}/questions/reorder`,
+    examPaper_questionImage: (paperId: string, questionId: string) =>
+      `/api/admin/exam-papers/${paperId}/questions/${questionId}/image`,
     reports: '/api/admin/reports',
     settings: '/api/admin/settings',
     leave: '/api/admin/leave',
@@ -145,6 +160,20 @@ export const Endpoints = {
     exams_scheduleMarks: (scheduleId: string) => `/api/teacher/exams/schedule/${scheduleId}/marks`,
     examPapers: '/api/teacher/exam-papers',
     examPaper_byId: (paperId: string) => `/api/teacher/exam-papers/${paperId}`,
+    myExamPapers: '/api/teacher/my-exam-papers',
+    myExamPaper_byId: (paperId: string) => `/api/teacher/my-exam-papers/${paperId}`,
+    myExamPaper_publish: (paperId: string) => `/api/teacher/my-exam-papers/${paperId}/publish`,
+    myExamPaper_unpublish: (paperId: string) => `/api/teacher/my-exam-papers/${paperId}/unpublish`,
+    myExamPaper_archive: (paperId: string) => `/api/teacher/my-exam-papers/${paperId}/archive`,
+    myExamPaper_duplicate: (paperId: string) => `/api/teacher/my-exam-papers/${paperId}/duplicate`,
+    myExamPaper_pdf: (paperId: string) => `/api/teacher/my-exam-papers/${paperId}/pdf`,
+    myExamPaper_questions: (paperId: string) => `/api/teacher/my-exam-papers/${paperId}/questions`,
+    myExamPaper_questionsBulk: (paperId: string) => `/api/teacher/my-exam-papers/${paperId}/questions/bulk`,
+    myExamPaper_question_byId: (paperId: string, questionId: string) =>
+      `/api/teacher/my-exam-papers/${paperId}/questions/${questionId}`,
+    myExamPaper_questionsReorder: (paperId: string) => `/api/teacher/my-exam-papers/${paperId}/questions/reorder`,
+    myExamPaper_questionImage: (paperId: string, questionId: string) =>
+      `/api/teacher/my-exam-papers/${paperId}/questions/${questionId}/image`,
   },
   parent: {
     dashboard: '/api/parent/dashboard',

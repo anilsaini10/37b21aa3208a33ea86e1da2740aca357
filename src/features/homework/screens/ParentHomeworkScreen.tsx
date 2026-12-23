@@ -62,7 +62,7 @@ export function ParentHomeworkScreen(): React.JSX.Element {
   if (isLoading || !profile) {
     if (isError) {
       return (
-        <Screen padded={false}>
+        <Screen padded={false} edges={['bottom', 'left', 'right']}>
           <CustomHeader title={t('parentHomework_title')} />
           <EmptyState
             icon="warning"
@@ -81,7 +81,7 @@ export function ParentHomeworkScreen(): React.JSX.Element {
 
   if (children.length === 0) {
     return (
-      <Screen padded={false}>
+      <Screen padded={false} edges={['bottom', 'left', 'right']}>
         <CustomHeader title={t('parentHomework_title')} />
         <EmptyState
           icon="homework"
@@ -145,7 +145,7 @@ function ChildHomeworkList({
   };
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={['bottom', 'left', 'right']}>
       <ChildSwitcher children={children} activeChildId={child.id} onSelect={onSelectChild} />
 
       {isError ? (

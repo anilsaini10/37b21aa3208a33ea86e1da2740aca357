@@ -150,6 +150,10 @@ export type AdminStackParamList = {
   TeacherProgressReport: undefined;
   DelayedChapters: undefined;
   ApprovalQueue: undefined;
+  AdminExamPapers: undefined;
+  AdminExamPaperDetail: {paperId: string; title?: string};
+  AdminExamPaperForm: {paperId?: string};
+  AdminQuestionForm: {paperId: string; questionId?: string};
   AdminParentQueries: undefined;
   AdminQueryDetail: {queryId: string};
 };
@@ -195,6 +199,14 @@ export type TeacherStackParamList = {
   TeacherExamPapers: undefined;
   /** Detail view of one question paper with questions. */
   TeacherExamPaperDetail: {paperId: string; title?: string};
+  /** Teacher's own exam papers — full manage list. */
+  TeacherMyExamPapers: undefined;
+  /** Detail view of teacher's own paper with actions (publish/archive/questions). */
+  TeacherMyExamPaperDetail: {paperId: string; title?: string};
+  /** Create / edit one of the teacher's own exam papers. */
+  TeacherMyExamPaperForm: {paperId?: string};
+  /** Add / edit a question on the teacher's own paper. */
+  TeacherQuestionForm: {paperId: string; questionId?: string};
   /** Read-only academic calendar (shared with Parent). */
   AcademicCalendar: undefined;
   TeacherMySyllabus: undefined;

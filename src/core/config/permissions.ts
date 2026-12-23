@@ -37,10 +37,12 @@ export const P = {
   SYLLABUS_APPROVAL_VIEW:         'syllabusApprovalView',
   SYLLABUS_APPROVAL_MANAGE:       'syllabusApprovalManage',
   SYLLABUS_MANAGE:                'syllabusManage',
+  SYLLABUS_VIEW:                  'syllabusView',
 
   // Exams
   EXAMS_VIEW: 'examsView',
   EXAMS_MANAGE: 'examsManage',
+  EXAM_PAPERS_MANAGE: 'examPapersManage',
   MARKS_ENTRY: 'marksEntry',
   MARKS_VIEW: 'marksView',
 
