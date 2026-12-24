@@ -78,9 +78,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.arise"
+    namespace "com.noughtone"
     defaultConfig {
-        applicationId "com.arise"
+        applicationId "com.noughtone"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -94,12 +94,10 @@ android {
             keyPassword 'android'
         }
         release {
-            if (project.hasProperty('ARISE_UPLOAD_STORE_FILE')) {
-                storeFile file(ARISE_UPLOAD_STORE_FILE)
-                storePassword ARISE_UPLOAD_STORE_PASSWORD
-                keyAlias ARISE_UPLOAD_KEY_ALIAS
-                keyPassword ARISE_UPLOAD_KEY_PASSWORD
-            }
+            storeFile file(ARISE_UPLOAD_STORE_FILE)
+            storePassword ARISE_UPLOAD_STORE_PASSWORD
+            keyAlias ARISE_UPLOAD_KEY_ALIAS
+            keyPassword ARISE_UPLOAD_KEY_PASSWORD
         }
     }
     buildTypes {
