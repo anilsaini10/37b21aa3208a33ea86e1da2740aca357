@@ -40,6 +40,7 @@ import {useParentProfile} from '../../parent/parentStudents.service';
 import {useEventsFeed} from '../../events/events.service';
 import {useAnnouncementsFeed} from '../../communication/announcements.service';
 import {useUnreadNotificationsCount} from '../../communication/notifications.service';
+import {AdBanner} from '../../../core/ads';
 import {TrialBanner} from '../../subscription/components/TrialBanner';
 import {SubscriptionPlansModal} from '../../subscription/components/SubscriptionPlansModal';
 import {useHasActiveSubscription} from '../../subscription/useFeature';
@@ -256,6 +257,7 @@ function ParentDashboardContent({
           roleLabel={t('parentProfile_parent')}
           email={user?.email}
         />
+        <AdBanner style={{marginTop: theme.spacing.sm, marginBottom: theme.spacing.sm}} />
         <Spacer size={theme.spacing.md} />
         <TrialBanner />
 

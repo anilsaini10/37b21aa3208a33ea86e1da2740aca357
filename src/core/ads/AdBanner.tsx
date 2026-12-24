@@ -1,8 +1,10 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {StyleSheet, View, type ViewStyle} from 'react-native';
 import {BannerAd, BannerAdSize} from 'react-native-google-mobile-ads';
 import {AdUnitIds} from './adConfig';
 import {useAdContext} from './AdProvider';
+
+let hasShownBanner = false;
 
 interface AdBannerProps {
   unitId?: string;
@@ -16,8 +18,16 @@ export function AdBanner({
   style,
 }: AdBannerProps) {
   const {isAdReady} = useAdContext();
+  const [visible, setVisible] = useState(false);
 
-  if (!isAdReady) {
+  useEffect(() => {
+    if (!hasShownBanner && isAdReady) {
+      hasShownBanner = true;
+      setVisible(true);
+    }
+  }, [isAdReady]);
+
+  if (__DEV__ || !visible) {
     return null;
   }
 

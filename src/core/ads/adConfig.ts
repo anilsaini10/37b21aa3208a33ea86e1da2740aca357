@@ -1,17 +1,10 @@
 import {Platform} from 'react-native';
 import {TestIds} from 'react-native-google-mobile-ads';
 
-/**
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- *  Replace the placeholder IDs below with your real
- *  AdMob unit IDs before releasing to production.
- * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- */
-
 const PRODUCTION_AD_IDS = {
   BANNER: Platform.select({
-    android: 'ca-app-pub-xxxxxxxxxxxxxxxx/aaaaaaaaaa',
-    ios: 'ca-app-pub-xxxxxxxxxxxxxxxx/aaaaaaaaaa',
+    android: 'ca-app-pub-4457835794466726/7214738352',
+    ios: 'ca-app-pub-4457835794466726/7214738352',
   })!,
   INTERSTITIAL: Platform.select({
     android: 'ca-app-pub-xxxxxxxxxxxxxxxx/bbbbbbbbbb',
