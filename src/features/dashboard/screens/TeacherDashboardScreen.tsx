@@ -32,7 +32,7 @@ import {useEventsFeed} from '../../events/events.service';
 import {useUnreadNotificationsCount} from '../../communication/notifications.service';
 import {TodayCheckInPanel} from '../../attendance/components/TodayCheckInPanel';
 import {MY_ATTENDANCE_TODAY_KEY} from '../../attendance/myStaffAttendance.service';
-import {AdBanner} from '../../../core/ads';
+import {useAdAppOpen} from '../../../core/ads';
 import {TrialBanner} from '../../subscription/components/TrialBanner';
 import {SubscriptionPlansModal} from '../../subscription/components/SubscriptionPlansModal';
 import {useHasActiveSubscription} from '../../subscription/useFeature';
@@ -85,6 +85,7 @@ export function TeacherDashboardScreen(): React.JSX.Element {
   const hasActiveSub = useHasActiveSubscription();
   const {data: subPlans} = useSubscriptionPlans();
   const showPlansModal = !hasActiveSub && !plansModalDismissed && (subPlans?.length ?? 0) > 0;
+  useAdAppOpen();
   const styles = useThemedStyles(t2 => ({
     scrollContent: {
       padding: t2.spacing.lg,
@@ -168,7 +169,6 @@ export function TeacherDashboardScreen(): React.JSX.Element {
           footer={<TodayCheckInPanel />}
         />
 
-        <AdBanner style={{marginTop: theme.spacing.sm, marginBottom: theme.spacing.sm}} />
         <TrialBanner />
 
         <StatGrid stats={stats} />

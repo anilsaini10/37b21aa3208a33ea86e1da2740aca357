@@ -31,7 +31,7 @@ import {useAdminEvents} from '../../events/events.service';
 import {useAdminAnnouncements} from '../../communication/announcements.service';
 import {useUnreadNotificationsCount} from '../../communication/notifications.service';
 import {useIsTodayStaffAttendanceMarked} from '../../attendance/adminTeacherAttendance.service';
-import {AdBanner} from '../../../core/ads';
+import {useAdAppOpen} from '../../../core/ads';
 import {TrialBanner} from '../../subscription/components/TrialBanner';
 import {SubscriptionPlansModal} from '../../subscription/components/SubscriptionPlansModal';
 import {useHasActiveSubscription} from '../../subscription/useFeature';
@@ -86,6 +86,7 @@ export function AdminDashboardScreen(): React.JSX.Element {
   const hasActiveSub = useHasActiveSubscription();
   const {data: subPlans} = useSubscriptionPlans();
   const showPlansModal = !hasActiveSub && !plansModalDismissed && (subPlans?.length ?? 0) > 0;
+  useAdAppOpen();
 
   if (
     isLoading ||
@@ -143,7 +144,6 @@ export function AdminDashboardScreen(): React.JSX.Element {
           email={user?.email}
         />
 
-        <AdBanner style={{marginTop: theme.spacing.sm, marginBottom: theme.spacing.sm}} />
         <TrialBanner />
 
         {!isTodayMarked ? (

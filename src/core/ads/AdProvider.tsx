@@ -18,8 +18,6 @@ export function AdProvider({children}: {children: React.ReactNode}) {
     mobileAds()
       .setRequestConfiguration({
         maxAdContentRating: MaxAdContentRating.G,
-        tagForChildDirectedTreatment: true,
-        tagForUnderAgeOfConsent: true,
       })
       .then(() => mobileAds().initialize())
       .then(() => setIsAdReady(true));

@@ -1,6 +1,7 @@
 import {useEffect} from 'react';
 import {useAppOpenAd} from 'react-native-google-mobile-ads';
 import {AdUnitIds} from './adConfig';
+import {useAdContext} from './AdProvider';
 
 interface UseAdAppOpenOptions {
   unitId?: string;
@@ -9,6 +10,7 @@ interface UseAdAppOpenOptions {
 
 export function useAdAppOpen(options?: UseAdAppOpenOptions) {
   const {unitId, showOnLoad = true} = options ?? {};
+  const {isAdReady} = useAdContext();
 
   const {isLoaded, isClosed, load, show, error} = useAppOpenAd(
     unitId ?? AdUnitIds.APP_OPEN,
@@ -16,8 +18,10 @@ export function useAdAppOpen(options?: UseAdAppOpenOptions) {
   );
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (isAdReady) {
+      load();
+    }
+  }, [isAdReady, load]);
 
   useEffect(() => {
     if (isLoaded && showOnLoad) {
