@@ -21,7 +21,7 @@ export interface ThemeContextValue {
 
 export const ThemeContext = createContext<ThemeContextValue>({
   theme: lightTheme,
-  mode: 'system',
+  mode: 'light',
   fontScale: 1,
   setThemeKey: () => undefined,
   setMode: () => undefined,

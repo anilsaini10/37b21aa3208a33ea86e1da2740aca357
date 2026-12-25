@@ -53,7 +53,7 @@ export const ThemeService = {
   loadPreferences(): {key: string; mode: ThemeMode; fontScale: number} {
     return {
       key: storage.getString(StorageKeys.THEME_KEY) ?? DEFAULT_THEME_KEY,
-      mode: (storage.getString(StorageKeys.THEME_MODE) as ThemeMode) ?? 'system',
+      mode: 'light' as ThemeMode,
       fontScale: storage.getNumber(StorageKeys.FONT_SCALE) ?? 1,
     };
   },
